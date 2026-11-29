@@ -51,12 +51,12 @@ _: {
 
         signing = {
           signByDefault = true;
-          format = "openpgp";
+          format = "ssh";
           key = config.user.signingKey;
         };
 
-        # Person-level identity includes (email-only). Per-machine
-        # signing-key overrides layer on top via module merging.
+        # Person-level identity includes (email-only).
+        # Signing works based on YubiKey backed SSH keys everywhere.
         includes = [
           {
             condition = "gitdir:~/github/britter/";
@@ -69,6 +69,10 @@ _: {
           {
             condition = "gitdir:~/github/apache/";
             contents.user.email = "britter@apache.org";
+          }
+          {
+            condition = "gitdir:~/britter.dev/";
+            contents.user.email = "benedikt.ritter@proton.me";
           }
           {
             condition = "gitdir:~/github/seeq12/";

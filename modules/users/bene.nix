@@ -7,11 +7,8 @@ let
   username = "bene";
   fullName = "Benedikt Ritter";
   email = "beneritter@gmail.com";
-  # signingKey defaults to bene's standalone-HM (starlabs) key. The
-  # framework-13 host overrides this via bene-on-framework-13.nix because
-  # signing keys are per-machine.
-  signingKey = "1232C0894CC635B5";
   avatar = ./avatar.png;
+  hmConfig = config.flake.modules.homeManager;
 in
 {
   flake.modules.nixos.${username} =
@@ -43,9 +40,9 @@ in
     };
 
   flake.modules.homeManager.${username} =
-    { lib, ... }:
+    { lib, config, ... }:
     {
-      imports = with config.flake.modules.homeManager; [
+      imports = with hmConfig; [
         user-base
         ssh-home-lab
         nvim
@@ -59,7 +56,7 @@ in
 
       user = {
         inherit fullName email;
-        signingKey = lib.mkDefault signingKey;
+        signingKey = "${config.home.homeDirectory}/.ssh/id_ed25519_sk_primary_signing";
       };
     };
 
