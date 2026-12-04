@@ -12,6 +12,8 @@ _: {
         age # secret encryption backend for SOPS
         age-plugin-yubikey # PIV-backed age identities for SOPS
       ];
+
+      xdg.configFile."sops/age/keys.txt".source = ./age-identities.txt;
     };
 
   flake.modules.nixos.yubikey =
