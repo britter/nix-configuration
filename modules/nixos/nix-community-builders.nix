@@ -1,11 +1,14 @@
 _: {
   flake.modules.nixos.nix-community-builders =
+    { config, ... }:
     let
       # The public half of this key is registered for `britter` in
       # nix-community/infra. Remote builds are started by the nix daemon, so the
-      # file has to be readable by root and must not carry a passphrase.
+      # file has to be readable by root. This is the YubiKey login credential
+      # (D16): no passphrase, but every builder connection needs a touch on the
+      # plugged-in key.
       sshUser = "britter";
-      sshKey = "/home/bene/.ssh/id_ed25519";
+      sshKey = "/home/bene/.ssh/${config.systemConstants.sshKeys.login.handleFile}";
       linuxFeatures = [
         "benchmark"
         "big-parallel"

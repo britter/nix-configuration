@@ -12,7 +12,7 @@ _: {
         enableDefaultConfig = false;
         settings = {
           "github.com" = {
-            IdentityFile = "${config.home.homeDirectory}/.ssh/id_ed25519_sk_primary_login";
+            IdentityFile = "${config.home.homeDirectory}/.ssh/${config.systemConstants.sshKeys.login.handleFile}";
             IdentitiesOnly = true;
           };
         };

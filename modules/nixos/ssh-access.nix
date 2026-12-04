@@ -1,8 +1,10 @@
 _: {
   flake.modules.nixos.ssh-access =
-    { config, lib, ... }:
+    { config, ... }:
     {
-      users.users.root.openssh.authorizedKeys.keys = lib.attrValues config.systemConstants.adminKeys;
+      users.users.root.openssh.authorizedKeys.keys = [
+        config.systemConstants.sshKeys.login.publicKey
+      ];
 
       services.openssh = {
         enable = true;

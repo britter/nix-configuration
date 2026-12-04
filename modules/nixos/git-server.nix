@@ -3,7 +3,6 @@ _: {
     {
       pkgs,
       config,
-      lib,
       ...
     }:
     {
@@ -13,7 +12,9 @@ _: {
         description = "git user";
         home = "/srv/git";
         shell = "${pkgs.git}/bin/git-shell";
-        openssh.authorizedKeys.keys = lib.attrValues config.systemConstants.adminKeys;
+        openssh.authorizedKeys.keys = [
+          config.systemConstants.sshKeys.login.publicKey
+        ];
         useDefaultShell = true;
       };
       users.groups.git = { };

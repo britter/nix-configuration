@@ -9,6 +9,10 @@ let
   email = "beneritter@gmail.com";
   avatar = ./avatar.png;
   hmConfig = config.flake.modules.homeManager;
+  # Pulled in here so `config.systemConstants` exists in every
+  # home-manager evaluation: NixOS hosts and the standalone
+  # homeConfigurations both build on the aspect below.
+  constantsModule = config.flake.modules.generic.systemConstants;
 in
 {
   flake.modules.nixos.${username} =
@@ -42,12 +46,15 @@ in
   flake.modules.homeManager.${username} =
     { lib, config, ... }:
     {
-      imports = with hmConfig; [
+      imports = [
+        constantsModule
+      ]
+      ++ (with hmConfig; [
         user-base
         ssh-home-lab
         nvim
         theme
-      ];
+      ]);
 
       home.username = lib.mkDefault username;
       home.homeDirectory = lib.mkDefault "/home/${username}";
@@ -56,7 +63,7 @@ in
 
       user = {
         inherit fullName email;
-        signingKey = "${config.home.homeDirectory}/.ssh/id_ed25519_sk_primary_signing";
+        signingKey = "${config.home.homeDirectory}/.ssh/${config.systemConstants.sshKeys.signing.handleFile}";
       };
     };
 
