@@ -1,5 +1,4 @@
 keys:
-  - &framework-13 age14dnfyq56r7exkjx58gs4s8xlhn6sd05l3aufr540r374ca7mcf6qdv0yhw
   - &yubikey-primary age1yubikey1qtq6sr8q03vtlju83tfckt49yc3f8anw055alhwc23x8qd96wm35k27m5ee
   - &yubikey-backup age1yubikey1qgaspllq3r4wp2dy8qfnjg7f44xrfn7ex62qfl4gmrgpstxe8kxyw0jng80
   - &yubikey-offsite age1yubikey1q2ej4lr0jeam8uhra9qecvum5eauzkqyym7w262ltwvv88ws05dwx9ff5e7
@@ -16,7 +15,6 @@ creation_rules:
   - path_regex: modules/nix/dev-shell/host-keys\.yaml$
     key_groups:
       - age:
-          - *framework-13
           - *yubikey-primary
           - *yubikey-backup
           - *yubikey-offsite
@@ -24,7 +22,6 @@ creation_rules:
   - path_regex: modules/hosts/srv-prod-1/secrets\.yaml$
     key_groups:
       - age:
-          - *framework-13
           - *yubikey-primary
           - *yubikey-backup
           - *yubikey-offsite
@@ -33,7 +30,6 @@ creation_rules:
   - path_regex: modules/hosts/srv-prod-2/secrets\.yaml$
     key_groups:
       - age:
-          - *framework-13
           - *yubikey-primary
           - *yubikey-backup
           - *yubikey-offsite
@@ -42,7 +38,6 @@ creation_rules:
   - path_regex: modules/hosts/srv-prod-3/secrets\.yaml$
     key_groups:
       - age:
-          - *framework-13
           - *yubikey-primary
           - *yubikey-backup
           - *yubikey-offsite
@@ -51,7 +46,6 @@ creation_rules:
   - path_regex: modules/hosts/srv-prod-4/secrets\.yaml$
     key_groups:
       - age:
-          - *framework-13
           - *yubikey-primary
           - *yubikey-backup
           - *yubikey-offsite
@@ -60,7 +54,6 @@ creation_rules:
   - path_regex: modules/hosts/srv-prod-5/secrets\.yaml$
     key_groups:
       - age:
-          - *framework-13
           - *yubikey-primary
           - *yubikey-backup
           - *yubikey-offsite
@@ -69,7 +62,6 @@ creation_rules:
   - path_regex: modules/hosts/srv-prod-6/secrets\.yaml$
     key_groups:
       - age:
-          - *framework-13
           - *yubikey-primary
           - *yubikey-backup
           - *yubikey-offsite
@@ -78,7 +70,6 @@ creation_rules:
   - path_regex: modules/hosts/srv-offsite-1/secrets\.yaml$
     key_groups:
       - age:
-          - *framework-13
           - *yubikey-primary
           - *yubikey-backup
           - *yubikey-offsite
@@ -87,7 +78,6 @@ creation_rules:
   - path_regex: modules/hosts/directions/secrets\.yaml$
     key_groups:
       - age:
-          - *framework-13
           - *yubikey-primary
           - *yubikey-backup
           - *yubikey-offsite
@@ -96,7 +86,6 @@ creation_rules:
   - path_regex: modules/nixos/https-proxy/secrets\.yaml$
     key_groups:
       - age:
-          - *framework-13
           - *yubikey-primary
           - *yubikey-backup
           - *yubikey-offsite
