@@ -11,6 +11,7 @@
       podman
       tailscale
       yubikey
+      pam-u2f
       testlens-support
       seeq-support
     ];
