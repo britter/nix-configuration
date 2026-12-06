@@ -1,6 +1,6 @@
 _: {
   flake.modules.homeManager.ssh =
-    { config, lib, ... }:
+    { config, ... }:
     {
       programs.ssh = {
         enable = true;
@@ -17,33 +17,26 @@ _: {
             # the yubikey. the file can be regenerated via `ssh-keygen -K`
             # while the yubikey is plugged in.
             privateKey = "${config.home.homeDirectory}/.ssh/${config.systemConstants.sshKeys.login.handleFile}";
-            # home lab hosts are reached as root with the login key.
-            mkHost = _k: v: {
-              "${v.dns}" = {
-                IdentityFile = privateKey;
-                User = "root";
+          in
+          {
+            # every homelab host is reached as root with the login key.
+            "*.${config.systemConstants.baseDomain}" = {
+              IdentityFile = privateKey;
+              IdentitiesOnly = true;
+              User = "root";
+            };
+            "github.com" = {
+              IdentityFile = privateKey;
+              IdentitiesOnly = true;
+            };
+            # inherited by all hosts: fix for ghostty until servers update
+            # to ncurses 6.5+, see https://ghostty.org/docs/help/terminfo
+            "*" = {
+              SetEnv = {
+                TERM = "xterm-256color";
               };
             };
-            myHosts = lib.mapAttrsToList mkHost config.home-lab.hosts;
-          in
-          lib.mkMerge (
-            myHosts
-            ++ [
-              {
-                # inherited by all hosts: fix for ghostty until servers update
-                # to ncurses 6.5+, see https://ghostty.org/docs/help/terminfo
-                "*" = {
-                  SetEnv = {
-                    TERM = "xterm-256color";
-                  };
-                };
-                "github.com" = {
-                  IdentityFile = privateKey;
-                  IdentitiesOnly = true;
-                };
-              }
-            ]
-          );
+          };
       };
     };
 }
