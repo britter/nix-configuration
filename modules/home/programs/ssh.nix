@@ -25,6 +25,11 @@ _: {
               IdentitiesOnly = true;
               User = "root";
             };
+            "api.testlens.app" = {
+              IdentityFile = privateKey;
+              IdentitiesOnly = true;
+              User = "root";
+            };
             "github.com" = {
               IdentityFile = privateKey;
               IdentitiesOnly = true;
