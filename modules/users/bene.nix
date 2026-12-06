@@ -51,7 +51,6 @@ in
       ]
       ++ (with hmConfig; [
         user-base
-        ssh-home-lab
         nvim
         theme
       ]);
