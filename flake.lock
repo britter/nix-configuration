@@ -472,29 +472,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-pr": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "pre-commit-hooks": [
-          "pre-commit-hooks"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796353631,
-        "narHash": "sha256-O5I2gdigLSV8hGZWxhr0vtSSdCNtDsHtlYcB89VR2BA=",
-        "ref": "refs/heads/main",
-        "rev": "dbf155e1972d30e9b0ebff0bc7dd60bf794b799a",
-        "revCount": 141,
-        "type": "git",
-        "url": "https://codeberg.org/britter/nixpkgs-pr"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://codeberg.org/britter/nixpkgs-pr"
-      }
-    },
     "nixvim": {
       "inputs": {
         "flake-parts": [
@@ -575,7 +552,6 @@
         "llm-agents": "llm-agents",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-pr": "nixpkgs-pr",
         "nixvim": "nixvim",
         "nur": "nur",
         "pre-commit-hooks": "pre-commit-hooks",
