@@ -32,6 +32,9 @@ _: {
             # No publicKey here: the signing public half is registered as a
             # *signing* key on the forges only — it ships with every commit.
           };
+          legacy = {
+            handleFile = "id_ed25519";
+          };
         };
         configRepo = "https://github.com/britter/nix-configuration.git";
       };
