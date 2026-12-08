@@ -12,6 +12,7 @@ let
     "nix-tutor" = ./skills/programming/nix/nix-tutor;
     "rust-tutor" = ./skills/programming/rust/rust-tutor;
     "calculations" = ./skills/math/calculations;
+    "design-docs" = ./skills/writing/design-docs;
   };
 in
 {
@@ -89,6 +90,7 @@ in
         "writing" = [
           "avoid-ai-tropes"
           "asd-ste100"
+          "design-docs"
         ];
         "math" = [ "calculations" ];
       };
