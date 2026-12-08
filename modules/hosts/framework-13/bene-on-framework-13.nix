@@ -16,6 +16,7 @@
           ai-agents
           bitwarden
           calibre
+          curseforge
           desktop-essentials
           forgejo-client
           ghostty
