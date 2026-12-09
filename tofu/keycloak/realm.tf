@@ -40,6 +40,17 @@ resource "keycloak_realm" "homelab" {
     passwordless_passkeys_enabled = true
   }
 
+  # WebAuthn 2FA (webauthn stack) for YubiKey-as-second-factor. Same RP ID as
+  # the passwordless policy so enrolled credentials stay bound to the same
+  # origin. "discouraged" = presence/touch is the intended proof; password is
+  # the first factor and no YubiKey PIN is asked at login (unset would default
+  # to "preferred", which prompts the PIN on every touch once keys have one).
+  web_authn_policy {
+    relying_party_entity_name     = "ritter.family SSO"
+    relying_party_id              = "account.ritter.family"
+    user_verification_requirement = "discouraged"
+  }
+
   # Outgoing mail via the Brevo account that also serves vaultwarden on
   # srv-prod-2 (own SMTP key, credentials in secrets.json). Keycloak 26 has
   # no server-wide SMTP setting — mail is realm data, so the realm resource
