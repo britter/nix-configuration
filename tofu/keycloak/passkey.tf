@@ -18,3 +18,14 @@ resource "keycloak_required_action" "webauthn_register_passwordless" {
   enabled        = true
   default_action = true
 }
+
+# WebAuthn 2FA (webauthn stack) enrollment. Opt-in: not a default action, so
+# only users routed by the enforcing browser flow / role are required to enroll.
+# See yubikey-2fa.tf and docs/plans/keycloak-yubikey-2fa.md.
+resource "keycloak_required_action" "webauthn_register" {
+  realm_id       = keycloak_realm.homelab.id
+  alias          = "webauthn-register"
+  name           = "Webauthn Register"
+  enabled        = true
+  default_action = false
+}
