@@ -85,7 +85,7 @@
         # Working preferences
 
         - PR descriptions contain a Summary only. Don't add a "Test plan" section.
-          Don't add references to implementation details that have been abanndonned
+          Don't add references to implementation details that have been abandoned
           later and never ended up in the PR.
         - Move files with `git mv`, never delete-and-recreate, so history is
           preserved.
@@ -93,6 +93,18 @@
           a file, e.g. `nix build ... 2>&1 | tee /tmp/opencode/build.log`. If
           an error happens later, inspect the file instead of re-running the
           command.
+
+        # Code comments
+
+        Keep comments to a minimum. Add a comment only when it says something
+        the code does not already make obvious; if code is hard to read,
+        prefer renaming or restructuring it over explaining it in a comment.
+
+        Never reference decisions from the agent session in comments (e.g.
+        "this follows option B"): the session is not retained with the code,
+        so a reader cannot understand the reference. If a choice needs
+        explanation, put it in the commit message instead, e.g. "Selected
+        option B over options A and C because ...".
       '';
       preferencesPath = "${config.xdg.configHome}/agents/preferences.md";
       plansContext = pkgs.writeText "plans.md" ''
