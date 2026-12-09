@@ -12,7 +12,7 @@ resource "keycloak_openid_client" "homeassistant" {
   # against. The integration's own docs recommend a public client with
   # redirect-URI + PKCE for home settings; hass-oidc-auth sends PKCE
   # (S256) by default, so the enforcement below is the security model.
-  # See docs/plans/homeassistant-keycloak-sso.md.
+  # See docs/plans/archive/2026-11-10-homeassistant-keycloak-sso.md.
   access_type                  = "PUBLIC"
   standard_flow_enabled        = true
   direct_access_grants_enabled = false

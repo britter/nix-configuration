@@ -10,10 +10,7 @@ resource "keycloak_openid_client" "nextcloud" {
   direct_access_grants_enabled = false
   # user_oidc sends PKCE by default whenever the IdP advertises S256
   # (Keycloak does — verified in the 8.11.0 source, LoginController.php),
-  # so S256 is enforced here like on every other client. Land this PR
-  # before the stage-1 module change (PR 2, docs/plans/nextcloud-keycloak-sso.md
-  # Part C), or the deployed button would target a client that does not
-  # exist yet.
+  # so S256 is enforced here like on every other client.
   pkce_code_challenge_method = "S256"
 
   # Operator-generated and seeded into both sops stores (tofu's

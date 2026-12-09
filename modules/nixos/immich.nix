@@ -11,7 +11,7 @@ _: {
       sops.secrets."immich/smtp-password" = {
         restartUnits = [ "immich-server.service" ];
       };
-      # Keycloak client secret for SSO (docs/plans/immich-keycloak-sso.md)
+      # Keycloak client secret for SSO (docs/plans/archive/2026-11-19-immich-keycloak-sso.md)
       # — same binding as the SMTP secrets: systemd LoadCredential,
       # spliced into /run/immich/config.json in preStart via the module's
       # _secret mechanism; rotation restarts the server.
@@ -26,7 +26,7 @@ _: {
           server.externalDomain = "https://photos.ritter.family";
           storageTemplate.enabled = true;
 
-          # Keycloak SSO (docs/plans/immich-keycloak-sso.md, stage 1):
+          # Keycloak SSO (docs/plans/archive/2026-11-19-immich-keycloak-sso.md, stage 1):
           # adds a "Sign in with Keycloak" button beside the password
           # form. Defaults left implicit (verified against the Immich
           # 3.4.1 source, server/src/dtos/config.dto.ts): autoRegister
@@ -49,7 +49,7 @@ _: {
             # placeholder or the store path.
             clientSecret._secret = config.sops.secrets."immich/keycloak-client-secret".path;
           };
-          # Stage 3 (docs/plans/immich-keycloak-sso.md Part E): SSO is
+          # Stage 3 (docs/plans/archive/2026-11-19-immich-keycloak-sso.md Part E): SSO is
           # the only door for new logins, web and mobile alike. Break-
           # glass: remove this line and redeploy (comin) to restore the
           # password form; API keys keep authenticating regardless.

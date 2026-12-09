@@ -12,14 +12,13 @@ resource "keycloak_openid_client" "immich" {
   # document advertises support (supportsPKCE(),
   # server/src/repositories/oauth.repository.ts, v3.4.1 — the realm
   # advertises S256), so S256 is enforced here like on every other
-  # client. Land this PR before the stage-1 module change (PR 2), or the
-  # deployed button would target a client that does not exist yet.
+  # client.
   pkce_code_challenge_method = "S256"
 
   # Operator-generated and seeded into both sops stores (tofu's
   # secrets.json for the pipeline, srv-prod-4's yaml for the app's
   # config file) so the two sides match by construction. Seeding
-  # command: docs/plans/immich-keycloak-sso.md, Part A.
+  # command: docs/plans/archive/2026-11-19-immich-keycloak-sso.md, Part A.
   client_secret = data.sops_file.secrets.data["immich_client_secret"]
 
   # The web client builds the redirect_uri from its own origin:

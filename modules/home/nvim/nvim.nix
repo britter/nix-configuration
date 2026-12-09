@@ -23,7 +23,6 @@
         nixpkgs.useGlobalPackages = true;
         defaultEditor = true;
         clipboard.providers.wl-copy.enable = true;
-        # Add this to plugins below once switching to 24.11
         globals.mapleader = " ";
         keymaps = [
           {

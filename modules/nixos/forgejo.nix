@@ -43,7 +43,7 @@ _: {
             # Brevo relay, same one vaultwarden and the Keycloak realm use
             # (own SMTP key, credentials via secrets/mail below). Needed
             # before any account e-mail change: activation mails have to
-            # actually arrive (staged rollout, plan PR 4a).
+            # actually arrive.
             ENABLED = true;
             PROTOCOL = "smtp+starttls";
             SMTP_ADDR = "smtp-relay.brevo.com";

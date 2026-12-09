@@ -2,18 +2,15 @@ _: {
   flake.modules.homeManager.nvim = {
     programs.nixvim = {
       opts = {
-        # Set tab width to 4 spaces (instead of 8)
         tabstop = 4;
-        # Set how many spaces will be inserted when tab is pressed
         softtabstop = 2;
         showtabline = 2;
         expandtab = true;
 
-        # Enable auto indenting and set it to spaces
         smartindent = true;
         shiftwidth = 2;
 
-        # Enable smart indenting (see https://stackoverflow.com/questions/1204149/smart-wrap-in-vim)
+        # Keep the indentation of wrapped lines (see https://stackoverflow.com/questions/1204149/smart-wrap-in-vim)
         breakindent = true;
 
         swapfile = false;
@@ -21,16 +18,14 @@ _: {
         number = true;
         relativenumber = true;
 
-        # Enable 24-bit colors
         termguicolors = true;
 
         # Enable the sign column to prevent the screen from jumping
         signcolumn = "yes";
 
-        # Highlight cursor line
         cursorline = true;
 
-        # Remaining lines visibile before starting to scroll
+        # Remaining lines visible before starting to scroll
         scrolloff = 5;
 
         list = true;

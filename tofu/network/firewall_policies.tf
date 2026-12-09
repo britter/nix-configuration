@@ -226,7 +226,7 @@ resource "unifi_firewall_policy" "homeassistant_to_directions" {
   ip_version           = "BOTH"
   logging              = false
   create_allow_respond = true
-  description          = "HA (Smart Home) fetches OIDC discovery/token endpoints at account.ritter.family, served by the reverse proxy on directions. Required for the Keycloak SSO onboarding (docs/plans/homeassistant-keycloak-sso.md)."
+  description          = "HA (Smart Home) fetches OIDC discovery/token endpoints at account.ritter.family, served by the reverse proxy on directions. Required for the Keycloak SSO onboarding (docs/plans/archive/2026-11-10-homeassistant-keycloak-sso.md)."
 
   source = {
     zone_id         = data.unifi_firewall_zone.internal.id

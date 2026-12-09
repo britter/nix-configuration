@@ -10,16 +10,14 @@ resource "keycloak_openid_client" "paperless" {
   direct_access_grants_enabled = false
   # allauth's OIDC provider sends PKCE only when the app config enables
   # it (default off) — the paperless module sets `oauth_pkce_enabled`
-  # (see docs/plans/paperless-keycloak-sso.md, Part C), so S256 is
-  # enforced here like on every other client. Land this PR before the
-  # stage-1 module change (PR 2), or the deployed button would fail
-  # Keycloak's challenge check.
+  # (see docs/plans/archive/2026-11-13-paperless-keycloak-sso.md, Part C), so S256 is
+  # enforced here like on every other client.
   pkce_code_challenge_method = "S256"
 
   # Operator-generated and seeded into both sops stores (tofu's
   # secrets.json for the pipeline, srv-prod-2's yaml for the app's env
   # template) so the two sides match by construction. Seeding command:
-  # docs/plans/paperless-keycloak-sso.md, Part A.
+  # docs/plans/archive/2026-11-13-paperless-keycloak-sso.md, Part A.
   client_secret = data.sops_file.secrets.data["paperless_client_secret"]
 
   # allauth derives the callback from the request origin plus the fixed

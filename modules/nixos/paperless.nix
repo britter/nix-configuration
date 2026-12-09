@@ -5,7 +5,7 @@ _: {
       sops.secrets."paperless/admin-password" = { };
       sops.secrets."paperless/keycloak-client-secret" = { };
 
-      # Keycloak SSO (docs/plans/paperless-keycloak-sso.md): the allauth
+      # Keycloak SSO (docs/plans/archive/2026-11-13-paperless-keycloak-sso.md): the allauth
       # provider block carries the client secret inside its JSON, and
       # `settings` renders into the world-readable systemd unit file —
       # so the whole PAPERLESS_SOCIALACCOUNT_PROVIDERS value lives in
@@ -35,7 +35,7 @@ _: {
           PAPERLESS_TIME_ZONE = "Europe/Berlin";
           PAPERLESS_OCR_LANGUAGE = "deu+eng"; # nixpkgs module auto-builds tesseract5 with these langs
 
-          # Stage 1 (docs/plans/paperless-keycloak-sso.md): activate the
+          # Stage 1 (docs/plans/archive/2026-11-13-paperless-keycloak-sso.md): activate the
           # django-allauth OIDC provider; the provider block itself
           # (client id/secret, discovery URL, PKCE) comes from the sops
           # environmentFile. With regular login still on, this only adds
