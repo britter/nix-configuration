@@ -187,6 +187,9 @@
                   "/run/user/${toString config.home.uid}/netns"
                   "/run/user/${toString config.home.uid}/podman"
                   "/run/user/${toString config.home.uid}/hunk-mcp"
+                  # Hunk's session CLI (>= 0.25) stores its daemon credentials
+                  # there; needed by the hunk-review skill.
+                  "~/.local/state/hunk"
                 ];
                 suppress_save_prompt = [
                   "~/"
