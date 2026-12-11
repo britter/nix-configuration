@@ -159,6 +159,7 @@
       skills.programming.rust.enable = true;
       skills.writing.enable = true;
       skills.math.enable = true;
+      skills.tools.testlens.enable = true;
 
       # Scratch directory for agent plan documents (see plansPath below).
       # programs.git.ignores feeds git's global core.excludesFile, so

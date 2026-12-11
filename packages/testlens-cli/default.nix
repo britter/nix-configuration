@@ -4,6 +4,7 @@
   fetchFromGitHub,
   gradle_9,
   graalvmPackages,
+  installAgentSkills,
   installShellFiles,
 }:
 let
@@ -22,6 +23,7 @@ let
     nativeBuildInputs = [
       gradle_9
       graalvm
+      installAgentSkills
       installShellFiles
     ];
 

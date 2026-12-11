@@ -51,6 +51,17 @@ in
         hash = "sha256-s1SVG0ecMcrej45kyQ1s78lGTzscv3CV3M5UGsZwckE=";
       };
 
+      # Wraps a skill that a package ships at the canonical installAgentSkills
+      # location ($out/share/skills/<pname>/<name>/). Nothing is copied or
+      # validated here: the package's build already placed the skill there, and
+      # the harnesses symlink the source as-is. The string keeps a reference to
+      # the package, so the skill files stay in the closure.
+      packageSkill =
+        pkg: name:
+        "${pkg}/share/skills/${
+          pkg.pname or (throw "${pkg} does not set pname, so its canonical skill location is unknown")
+        }/${name}";
+
       # Skill names are flat and hyphenated per the Agent Skills spec (the
       # frontmatter `name` allows lowercase alphanumerics and hyphens only, and
       # must match the skill's directory name); the harnesses install each
@@ -65,6 +76,7 @@ in
       sources = lib.mapAttrs (name: path: pkgs.writeSkill name { } path) localSkills // {
         "avoid-ai-tropes" = pkgs.writeSkill "avoid-ai-tropes" { lint = false; } avoidAiTropes;
         "asd-ste100" = asdSte100;
+        "testlens" = packageSkill pkgs.testlens-cli "testlens";
       };
 
       # One enable flag per group, because the skills within a group reference
@@ -93,6 +105,7 @@ in
           "design-docs"
         ];
         "math" = [ "calculations" ];
+        "tools.testlens" = [ "testlens" ];
       };
 
       mkGroupOptions = name: {
