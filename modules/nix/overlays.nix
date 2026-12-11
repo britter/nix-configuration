@@ -20,7 +20,7 @@
       config.flake.overlays.fixes
       inputs.nur.overlays.default
       inputs.llm-agents.overlays.shared-nixpkgs
-      # inputs.nixpkgs-pr.overlays.default
+      inputs.nixpkgs-pr.overlays.default
     ];
   };
 }

@@ -36,11 +36,11 @@
       url = "github:nixos/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # nixpkgs-pr = {
-    #   url = "git+https://codeberg.org/britter/nixpkgs-pr";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    #   inputs.pre-commit-hooks.follows = "pre-commit-hooks";
-    # };
+    nixpkgs-pr = {
+      url = "git+https://codeberg.org/britter/nixpkgs-pr";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pre-commit-hooks.follows = "pre-commit-hooks";
+    };
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     nixvim = {
       url = "github:nix-community/nixvim";
