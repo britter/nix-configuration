@@ -8,7 +8,8 @@ _: {
       # untouched, except for the two flags this script consumes itself:
       # `--local-workers N` and `--cleanup-store` / `--no-cleanup-store`.
       # What it adds on top is the community builders and the cleanup
-      # afterwards.
+      # afterwards. Without one of the cleanup flags the choice is made
+      # with an interactive prompt once the review has finished.
       #
       # `max-jobs = 0` (the default via `--local-workers 0`) keeps the laptop
       # out of the build entirely, which is the whole point of reaching for
@@ -28,7 +29,7 @@ _: {
         ];
         text = ''
               local_workers=0
-              cleanup_store=1
+              cleanup_store=""
 
               review_args=()
                 while [ "$#" -gt 0 ]; do
@@ -71,17 +72,35 @@ _: {
                 review_status=$?
               set -e
 
+              if [ -z "$cleanup_store" ]; then
+                  echo
+                  printf "Clean up the store paths received from the community builders? [Y/n] "
+                  reply=""
+                  if [ -t 0 ]; then
+                      read -r reply || reply=""
+                  elif read -r reply 2> /dev/null < /dev/tty; then
+                      :
+                  fi
+                  case $reply in
+                      [nN]*)
+                          cleanup_store=0
+                          ;;
+                      *)
+                          cleanup_store=1
+                          ;;
+                  esac
+              fi
+
               if [ "$cleanup_store" -eq 1 ]; then
                   echo "Dropping store paths received from the community builders..."
                   nix-collect-garbage
-                else
+              else
                   echo
-                echo "NOTE: --no-cleanup-store was given, the local store now contains"
-                  echo "binaries built on the community builders. These paths are unsigned,"
-                  echo "so running 'nix-collect-garbage' manually is recommended once they"
-                  echo "are no longer needed."
-                fi
-                exit $review_status
+                  echo "NOTE: the local store now contains binaries built on the community"
+                  echo "builders. These paths are unsigned, so running 'nix-collect-garbage'"
+                  echo "manually is recommended once they are no longer needed."
+              fi
+              exit $review_status
         '';
       };
       gradle-packages =
