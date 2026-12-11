@@ -4,11 +4,12 @@ _: {
     let
       # The public half of this key is registered for `britter` in
       # nix-community/infra. Remote builds are started by the nix daemon, so the
-      # file has to be readable by root. This is the YubiKey login credential
-      # (D16): no passphrase, but every builder connection needs a touch on the
-      # plugged-in key.
+      # file has to be readable by root. This is the file-based key rather than
+      # the YubiKey login credential: the key's touch policy demands a touch
+      # for every single SSH action nix performs, which makes remote builds
+      # unusable (https://github.com/nix-community/infra/pull/2608).
       sshUser = "britter";
-      sshKey = "/home/bene/.ssh/${config.systemConstants.sshKeys.login.handleFile}";
+      sshKey = "/home/bene/.ssh/${config.systemConstants.sshKeys.legacy.handleFile}";
       linuxFeatures = [
         "benchmark"
         "big-parallel"

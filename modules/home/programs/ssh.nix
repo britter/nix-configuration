@@ -36,6 +36,13 @@ _: {
               IdentityFile = sshKey config.systemConstants.sshKeys.legacy.handleFile;
               IdentitiesOnly = true;
             };
+            "*.nix-community.org" = {
+              # Community builders are reached as britter with the file-based
+              # key; the YubiKey touch policy doesn't work with nix over ssh.
+              IdentityFile = sshKey config.systemConstants.sshKeys.legacy.handleFile;
+              IdentitiesOnly = true;
+              User = "britter";
+            };
             # inherited by all hosts: fix for ghostty until servers update
             # to ncurses 6.5+, see https://ghostty.org/docs/help/terminfo
             "*" = {

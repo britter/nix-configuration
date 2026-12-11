@@ -32,6 +32,9 @@ _: {
             # No publicKey here: the signing public half is registered as a
             # *signing* key on the forges only — it ships with every commit.
           };
+          # Plain file-based key, one per machine: used where the YubiKey
+          # doesn't fit — keytypes it doesn't speak (Gerrit) and hosts where
+          # a touch per connection is a non-starter (nix community builders).
           legacy = {
             handleFile = "id_ed25519";
           };
