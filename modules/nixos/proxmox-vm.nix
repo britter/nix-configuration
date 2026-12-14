@@ -9,5 +9,9 @@ _: {
       "sr_mod"
     ];
     services.qemuGuest.enable = true;
+    # Return freed blocks to the Proxmox thin pool weekly. Without this,
+    # space freed inside the guest (deletions, restic prunes, compactions)
+    # stays allocated on the host's NVMe until trimmed manually.
+    services.fstrim.enable = true;
   };
 }
