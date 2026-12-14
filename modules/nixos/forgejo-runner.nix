@@ -1,11 +1,18 @@
 _: {
   flake.modules.nixos.forgejo-runner =
+    { pkgs, ... }:
     let
       # Fixed port of the runner's action-cache proxy. Job containers reach
       # the cache through the gateway of their podman network; pinning the
       # port lets the firewall below allow exactly that port instead of
       # exposing the whole host.
       cacheProxyPort = 32230;
+
+      # Keep unreferenced job images for two weeks before pruning. Digest
+      # bumps of pinned workflow images (e.g. renovate) land at most weekly,
+      # so nothing in active use is ever removed, while the store stays
+      # bounded instead of accumulating ~1.3G per bump.
+      imagePruneUntil = "336h";
     in
     {
       # The runner executes jobs in containers through the Docker API. Rootful
@@ -37,6 +44,25 @@ _: {
           # the co-hosted forgejo instance survives a noisy or malicious job.
           # Bump if renovate jobs ever fail with OOM.
           container.options = "--memory=2g --cpus=1";
+        };
+      };
+
+      # Job images accumulate in the rootful podman store (/var/lib/containers):
+      # every digest bump of a pinned `container: image:` leaves the previous
+      # pull untagged and podman never prunes on its own — 36G collected in
+      # seven weeks this way. Run after the renovate workflow's Monday 03:00
+      # slot, keeping images younger than two weeks (see imagePruneUntil).
+      systemd.services.podman-image-prune = {
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${pkgs.podman}/bin/podman image prune -af --filter until=${imagePruneUntil}";
+        };
+      };
+      systemd.timers.podman-image-prune = {
+        wantedBy = [ "timers.target" ];
+        timerConfig = {
+          OnCalendar = "Mon *-*-* 06:00";
+          Persistent = true;
         };
       };
 
