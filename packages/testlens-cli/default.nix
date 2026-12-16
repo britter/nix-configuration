@@ -11,13 +11,13 @@ let
   graalvm = graalvmPackages.graalvm-ce-musl;
   self = stdenv.mkDerivation (finalAttrs: {
     pname = "testlens";
-    version = "1.2.0";
+    version = "1.3.0";
 
     src = fetchFromGitHub {
       owner = "testlens-app";
       repo = "cli";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-g9zCzkM7KXdrOI/8Byw5pAP+g4uvWKxy/rLjnR6a1l0=";
+      hash = "sha256-irfiXEe/xrRWUT+DgXjXMf5jehCXfh6a800tjz4IfX4=";
     };
 
     nativeBuildInputs = [
