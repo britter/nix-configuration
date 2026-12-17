@@ -4,12 +4,12 @@
 }:
 buildGoModule rec {
   pname = "gh-get";
-  version = "2.5.0";
+  version = "2.6.0";
   src = fetchFromGitHub {
     owner = "britter";
     repo = "gh-get";
     rev = "v${version}";
-    sha256 = "sha256-T2ZeyhVhkgXEevx2UxAS992kLUhk1kFIpOYT1/OdDJ4=";
+    sha256 = "sha256-O4JMi2Szy1Ip5PfhcsmjTXqiUcGfzN5a04mDzMZ9Z6M=";
   };
-  vendorHash = "sha256-qzGBwWp9W2wZRuVGBGwIhnUZNaV+Dmzr0WSIFZMr6os=";
+  vendorHash = "sha256-lKcfXbwxD5Alu7i5SUBvVwm0C4Q/TJ7oTiYbL+3/FGo=";
 }
