@@ -25,7 +25,8 @@
           nextcloud-client
           nixpkgs-tools
           obsidian
-          paperless-upload
+          # doesn't work with YubiKey based SSH auth
+          # paperless-upload
           slack
           syncthing
           tailscale
